@@ -6,8 +6,13 @@ public record Order(
         int subtotalCents,
         int discountPercent,
         int couponCents,
+        String couponCode,
         int payableCents,
         String status,
-        String createdAt
+        int version,
+        String createdAt,
+        String paidAt,
+        String cancelledAt,
+        String refundedAt
 ) {
 }
