@@ -1,0 +1,34 @@
+server:
+  port: 8092
+
+spring:
+  application:
+    name: coupon-service
+  datasource:
+    url: jdbc:h2:file:./data/coupons-h2;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE;AUTO_SERVER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+    hikari:
+      maximum-pool-size: 5
+      connection-init-sql: SELECT 1
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema-h2.sql
+      data-locations: classpath:data-h2.sql
+      continue-on-error: false
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:127.0.0.1:9092}
+    consumer:
+      group-id: coupon-service
+      auto-offset-reset: earliest
+
+app:
+  kafka:
+    enabled: ${KAFKA_ENABLED:false}
+    topic: order-events

@@ -1,4 +1,4 @@
-package com.example.order;
+package com.example.order.model;
 
 public record Order(
         long id,
@@ -7,10 +7,12 @@ public record Order(
         int discountPercent,
         int couponCents,
         String couponCode,
+        String idempotencyKey,
         int payableCents,
         String status,
         int version,
         String createdAt,
+        String updatedAt,
         String paidAt,
         String cancelledAt,
         String refundedAt
